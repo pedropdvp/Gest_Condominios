@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGC Market Monitor & Project Dashboard</title>
+  <meta name="description" content="Dashboard profissional para análise de mercado e planeamento de um Sistema de Gestão de Condomínios (SGC).">
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js para gráficos interativos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Efeitos de Brilho de Fundo -->
+  <div class="glow-sphere orange" style="position: fixed; top: -10%; left: -5%; width: 400px; height: 400px; background: radial-gradient(circle, hsla(35, 100%, 52%, 0.04) 0%, transparent 70%); z-index: -1; pointer-events: none;"></div>
+  <div class="glow-sphere cyan" style="position: fixed; bottom: -10%; right: -5%; width: 500px; height: 500px; background: radial-gradient(circle, hsla(186, 100%, 46%, 0.03) 0%, transparent 70%); z-index: -1; pointer-events: none;"></div>
+
+  <!-- Cabeçalho Principal -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">S</div>
+      <div class="logo-text">
+        <h1>SGC SaaS</h1>
+        <span>Dashboard de Mercado</span>
+      </div>
+    </div>
+
+    <!-- Menu Superior com as 16 Secções (com scroll horizontal responsivo) -->
+    <div class="nav-wrapper">
+      <nav class="nav-container">
+        <button class="nav-tab active" data-tab="tab-internacional">Mercado Internacional</button>
+        <button class="nav-tab" data-tab="tab-nacional">Mercado Nacional</button>
+        <button class="nav-tab" data-tab="tab-nome">Nome do Projeto</button>
+        <button class="nav-tab" data-tab="tab-objetivos">Objetivos</button>
+        <button class="nav-tab" data-tab="tab-problema">Problema a Resolver</button>
+        <button class="nav-tab" data-tab="tab-publico">Público-Alvo</button>
+        <button class="nav-tab" data-tab="tab-perfis">Perfis e Acessos</button>
+        <button class="nav-tab" data-tab="tab-persona">Persona</button>
+        <button class="nav-tab" data-tab="tab-solucao">A nossa Solução</button>
+        <button class="nav-tab" data-tab="tab-funcionalidades">Funcionalidades Principais</button>
+        <button class="nav-tab" data-tab="tab-requisitos-nf">Requisitos Não Funcionais</button>
+        <button class="nav-tab" data-tab="tab-planeamento">Planeamento Funcional</button>
+        <button class="nav-tab" data-tab="tab-arquitetura">Arquitetura Tecnológica</button>
+        <button class="nav-tab" data-tab="tab-schema">Estrutura da Base de Dados</button>
+        <button class="nav-tab" data-tab="tab-fases">Fases de Desenvolvimento</button>
+        <button class="nav-tab" data-tab="tab-roadmap">Roadmap Comercial</button>
+      </nav>
+    </div>
+
+    <div class="user-badge">
+      <div class="user-status-dot"></div>
+      <span>UC00605 - Modo de Análise</span>
+    </div>
+  </header>
+
+  <!-- Área Principal -->
+  <main>
+    
+    <!-- Linha de KPIs Padrão do Mercado de SaaS de Gestão de Condomínios (SGC) -->
+    <div class="kpi-row">
+      <div class="card">
+        <div class="kpi-card">
+          <div class="kpi-meta">
+            <span class="kpi-title">TAM Global (SGC SaaS)</span>
+            <div class="kpi-icon">🌐</div>
+          </div>
+          <div class="kpi-value">$4.5B</div>
+          <div class="kpi-trend neutral">Mercado Global em Escala</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kpi-card">
+          <div class="kpi-meta">
+            <span class="kpi-title">TAM Portugal (SGC SaaS)</span>
+            <div class="kpi-icon">🇵🇹</div>
+          </div>
+          <div class="kpi-value">€13.5M</div>
+          <div class="kpi-trend positive">CAGR de 12.8% (Nacional)</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kpi-card">
+          <div class="kpi-meta">
+            <span class="kpi-title">Taxa Média de Churn</span>
+            <div class="kpi-icon">🛡️</div>
+          </div>
+          <div class="kpi-value">&lt; 1.5%</div>
+          <div class="kpi-trend positive">Retenção e Fidelização Extrema</div>
+        </div>
+      </div>
+      <div class="card cyan-glow">
+        <div class="kpi-card">
+          <div class="kpi-meta">
+            <span class="kpi-title">Relação Média LTV / CAC</span>
+            <div class="kpi-icon">📊</div>
+          </div>
+          <div class="kpi-value">5.2x</div>
+          <div class="kpi-trend positive" style="color: var(--color-secondary);">Eficiência B2B Excelente</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SEÇÕES DE CONTEÚDO ================= -->
+
+    <!-- SECÇÃO 1: MERCADO INTERNACIONAL -->
+    <section id="tab-internacional" class="dashboard-page active">
+      <div class="grid-2x1">
+        <div class="card">
+          <div class="section-title-bar">
+            <h2>O Mercado de Software de Gestão de Condomínios (SGC)</h2>
+            <span class="subtitle-badge">Mercado Global</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+            O mercado global de software de administração de propriedades e condomínios está em expansão acelerada. Impulsionado pela digitalização, métodos de pagamento integrados e maior exigência de transparência, prevê-se que ultrapasse os <strong>$15 Milhões de dólares até 2030</strong>.
+          </p>
+          <div style="height: 320px; display: flex; justify-content: center; align-items: center;">
+            <canvas id="globalMarketChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card cyan-glow">
+          <div class="section-title-bar cyan">
+            <h2>KPIs Standard do Setor SaaS</h2>
+            <span class="subtitle-badge">Métricas Clave</span>
+          </div>
+          <div class="iberia-info-box" style="margin-top: 0.5rem;">
+            <div class="info-item">
+              <div class="info-icon">💎</div>
+              <div class="info-text">
+                <h4>Churn Rate Extremamente Baixo (&lt; 1.5% anual)</h4>
+                <p>Mudar de software de gestão de condomínios é extremamente complexo devido à migração de dados financeiros históricos. Isto garante receitas recorrentes altamente estáveis.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">💸</div>
+              <div class="info-text">
+                <h4>Monetização Híbrida (Subscrição + Transações)</h4>
+                <p>Para além do valor fixo mensal por fração (SaaS), as plataformas modernas cobram comissões sobre transações eletrónicas (MBWay, PayPal, cartões) utilizadas para pagar quotas.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">📈</div>
+              <div class="info-text">
+                <h4>LTV Elevado (Lifetime Value)</h4>
+                <p>O ciclo de vida longo dos clientes corporativos (empresas administradoras de condomínios) justifica investimentos de aquisição (CAC) elevados, mantendo rácios acima de 5x.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matriz de Posicionamento Competitivo -->
+      <div class="card" style="margin-top: 1.5rem; margin-bottom: 2rem;">
+        <div class="section-title-bar">
+          <h2>Matriz de Posicionamento Competitivo Global & Local</h2>
+          <span class="subtitle-badge">Análise de Concorrentes</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          Posicionamento com base no nível de Funcionalidades/Escala (Apenas Faturação vs. SaaS Integrado Multi-Tenant) e Grau de Automação/IA. O nosso SGC Alvo posiciona-se no quadrante superior direito com automação de quotas e comunicação inteligente.
+        </p>
+        <div style="height: 350px; display: flex; justify-content: center; align-items: center;">
+          <canvas id="competitorMatrixChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 2: MERCADO NACIONAL -->
+    <section id="tab-nacional" class="dashboard-page">
+      <div class="grid-2x1">
+        <!-- Mercado em Portugal -->
+        <div class="card">
+          <div class="section-title-bar">
+            <h2>O Mercado de Software de Condomínios em Portugal</h2>
+            <span class="subtitle-badge">Mercado Nacional</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+            Portugal conta com cerca de <strong>300.000 condomínios</strong> residenciais e comerciais, englobando aproximadamente <strong>4,5 Milhões de frações autónomas</strong>. O mercado é amplamente gerido por cerca de 1.500 empresas de gestão profissional, além de administrações internas.
+          </p>
+          <div class="iberia-info-box">
+            <div class="info-item">
+              <div class="info-icon">🇵🇹</div>
+              <div class="info-text">
+                <h4>Concorrência Local Estabelecida</h4>
+                <p>O mercado nacional é liderado pelo <strong>Gecond (Improxy)</strong>, uma solução de referência com forte penetração. Outras empresas usam soluções integradas de faturação como <strong>Moloni</strong> ou plataformas proprietárias (caso do franchising <strong>LDC - Lojas do Condomínio</strong>). O principal diferencial do nosso SGC será a facilidade de automação de quotas, atas digitais interativas e canais automatizados de apoio ao condómino.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">💳</div>
+              <div class="info-text">
+                <h4>Especificidades de Pagamento Portuguesas</h4>
+                <p>Em Portugal, a cobrança de quotas é grandemente facilitada pela integração nativa com o ecossistema financeiro nacional: referências <strong>Multibanco</strong>, transferências SEPA e, cada vez mais, <strong>MBWay</strong> pela sua rapidez e conveniência móvel. A integração com PayPal visa dar resposta a inquilinos ou proprietários estrangeiros.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">🇪🇺</div>
+              <div class="info-text">
+                <h4>Oportunidades com Fundos PRR</h4>
+                <p>Empresas administradoras de condomínios que procuram digitalizar-se podem aceder a apoios do Plano de Recuperação e Resiliência (PRR) português para transição digital e redução de consumos de papel. O nosso SGC enquadra-se idealmente nestas linhas de financiamento de modernização administrativa.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SGC SaaS Revenue Calculator para Portugal -->
+        <div class="card cyan-glow">
+          <div class="section-title-bar cyan">
+            <h2>SGC SaaS Revenue Simulator (PT)</h2>
+            <span class="subtitle-badge">Simulador Económico</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+            Modelo de negócio SaaS baseado em licenciamento por fração gerida, adicionando receitas pontuais de Onboarding (Setup) e comissões sobre transações de pagamento digital integradas.
+          </p>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label">Fração Autónoma sob Gestão</span>
+              <span class="slider-val" id="val-fractions">5,000 Frações</span>
+            </div>
+            <input type="range" min="500" max="25000" step="500" value="5000" class="slider-input" id="slide-fractions">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label">Mensalidade por Fração (€)</span>
+              <span class="slider-val cyan" id="val-fraction-price">€0.25</span>
+            </div>
+            <input type="range" min="0.10" max="0.60" step="0.05" value="0.25" class="slider-input cyan" id="slide-fraction-price">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label">Taxa de Expansão Anual (%)</span>
+              <span class="slider-val" id="val-expansion">15% ao ano</span>
+            </div>
+            <input type="range" min="0" max="50" value="15" class="slider-input" id="slide-expansion">
+          </div>
+
+          <div class="slider-group" style="margin-bottom: 1rem;">
+            <div class="slider-header">
+              <span class="slider-label">Comissão por Quota Digital Pagamento (%)</span>
+              <span class="slider-val cyan" id="val-tx-fee">0.5%</span>
+            </div>
+            <input type="range" min="0.1" max="1.5" step="0.1" value="0.5" class="slider-input cyan" id="slide-tx-fee">
+          </div>
+
+          <div class="pricing-info-cards">
+            <div class="pricing-info-card">
+              <h5>Nº Prédios (Est.)</h5>
+              <p id="calc-condos-count">250</p>
+            </div>
+            <div class="pricing-info-card">
+              <h5>Quota Média</h5>
+              <p>€35/mês</p>
+            </div>
+            <div class="pricing-info-card">
+              <h5>Adoção Digital</h5>
+              <p>70%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resultados do Raciocínio de Negócio -->
+      <div class="grid-2x1" style="margin-top: 1.5rem;">
+        <div class="card">
+          <div class="section-title-bar">
+            <h2>Projeções e Resultados Financeiros Simulados</h2>
+            <span class="subtitle-badge">Demonstrativo Anual</span>
+          </div>
+          <div class="calc-results">
+            <div class="result-row">
+              <span class="result-label">Receita Recorrente Mensal de Software (MRR)</span>
+              <span class="result-val" id="res-mrr">€1,250</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Receita Recorrente Anual de Software (ARR)</span>
+              <span class="result-val highlight-cyan" id="res-arr">€15,000</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Receita de Setup/Onboarding Inicial (CapEx Pontual)</span>
+              <span class="result-val" id="res-capex">€6,250</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Receita Anual de Comissões de Transações</span>
+              <span class="result-val" id="res-tx">€7,350</span>
+            </div>
+            <div class="result-row total">
+              <span class="result-label" style="font-weight: 700;">Receita de Portefólio Anual Estimado (ARR Total)</span>
+              <span class="result-val highlight" id="res-total-arr">€22,350</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card cyan-glow">
+          <div class="section-title-bar cyan">
+            <h2>Estrutura de Divisão das Receitas</h2>
+            <span class="subtitle-badge">Gráfico de Portefólio</span>
+          </div>
+          <div style="height: 220px; display: flex; align-items: center; justify-content: center;">
+            <canvas id="revenueBreakdownChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem; margin-bottom: 2rem;">
+        <div class="section-title-bar">
+          <h2>Análise de Oportunidades do Mercado (TAM, SAM, SOM)</h2>
+          <span class="subtitle-badge">Dimensionamento</span>
+        </div>
+        <div class="grid-2x1">
+          <div style="height: 250px; display: flex; justify-content: center; align-items: center;">
+            <canvas id="ptMarketChart"></canvas>
+          </div>
+          <div style="display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; font-size: 0.85rem; color: var(--text-muted);">
+            <div>
+              <strong style="color: var(--text-main);">TAM (Mercado Total em Portugal): €13,5M/ano</strong><br>
+              Considerando 4,5M frações autónomas ativas com um preço base de €0,25/fração/mês para licença SGC.
+            </div>
+            <div>
+              <strong style="color: var(--text-main);">SAM (Mercado Endereçável Acessível): €9,0M/ano</strong><br>
+              Apenas as frações geridas por empresas profissionais de gestão de condomínios (~66% do total nacional).
+            </div>
+            <div>
+              <strong style="color: var(--text-main);">SOM (Mercado Obtido pelo Projeto a 3 anos): €1,35M/ano</strong><br>
+              Meta de capturar 10% do SAM português (450.000 frações autónomas, cerca de 22.500 prédios).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 3: NOME / TEMA DO PROJETO -->
+    <section id="tab-nome" class="dashboard-page">
+      <div class="card">
+        <div class="section-title-bar">
+          <h2>Nome / Tema do Projeto</h2>
+          <span class="subtitle-badge">Identificação</span>
+        </div>
+        <div class="highlight-box primary-border" style="margin-top: 0.5rem;">
+          <h3 style="font-size: 2rem; color: var(--color-primary); margin-bottom: 0.5rem;">Sistema de Gestão de Condomínios (SGC)</h3>
+          <p style="font-size: 1.1rem; color: var(--text-main);">
+            Plataforma web de última geração dedicada à administração unificada de propriedades imobiliárias e condomínios em ambiente SaaS (Software as a Service).
+          </p>
+        </div>
+        <div class="grid-1x1" style="margin-top: 1.5rem; margin-bottom: 0;">
+          <div class="highlight-box" style="margin-top: 0;">
+            <h4 style="color: var(--color-secondary); margin-bottom: 0.5rem;">Unidade Curricular</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              <strong>UC00605:</strong> Desenvolver Projeto de Tecnologias e Programação de Sistemas de Informação (Formação 50 Horas).
+            </p>
+          </div>
+          <div class="highlight-box" style="margin-top: 0;">
+            <h4 style="color: var(--color-primary); margin-bottom: 0.5rem;">Propósito Principal</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              Funcionar como a "fonte da verdade" técnica e guião estrutural do desenvolvimento de software empresarial multi-tenant robusto baseado na linguagem Java.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 4: OBJETIVOS -->
+    <section id="tab-objetivos" class="dashboard-page">
+      <div class="grid-1x1">
+        <div class="card">
+          <div class="section-title-bar">
+            <h2>Objetivo Geral do Projeto</h2>
+            <span class="subtitle-badge">Objetivo Principal</span>
+          </div>
+          <p style="font-size: 0.95rem; color: var(--text-main); line-height: 1.7; margin-bottom: 1rem;">
+            O <strong>Sistema de Gestão de Condomínios (SGC)</strong> é uma plataforma web destinada à gestão centralizada de condomínios, permitindo controlar condóminos, pagamentos, atas, reuniões, votações, ocorrências, documentos e comunicações.
+          </p>
+          <p style="font-size: 0.95rem; color: var(--text-main); line-height: 1.7;">
+            O sistema funciona em ambiente <strong>SaaS (Software as a Service)</strong>, permitindo que uma empresa de gestão de condomínios administre múltiplos condomínios numa única plataforma com isolamento total dos dados de cada cliente.
+          </p>
+        </div>
+
+        <div class="card cyan-glow">
+          <div class="section-title-bar cyan">
+            <h2>Objetivos Específicos</h2>
+            <span class="subtitle-badge">Metas Detalhadas</span>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>Centralizar informação</strong>: Aceder a dados de todos os condomínios num único painel.</li>
+            <li><strong>Melhorar a comunicação</strong>: Agilizar a interação entre a administração e os condóminos.</li>
+            <li><strong>Automatizar cobranças</strong>: Envio automático de avisos de quotas e recibos automáticos.</li>
+            <li><strong>Reduzir utilização de papel</strong>: Digitalização integral de documentos e faturas comuns.</li>
+            <li><strong>Disponibilizar atas online</strong>: Acesso permanente ao arquivo histórico de reuniões.</li>
+            <li><strong>Permitir votações digitais</strong>: Participação e voto remoto para tomadas de decisão céleres.</li>
+            <li><strong>Agendar reuniões</strong>: Gestão de datas com convocatórias automatizadas via email/sistema.</li>
+            <li><strong>Controlar despesas</strong>: Acompanhamento rigoroso de faturas e pagamentos a fornecedores.</li>
+            <li><strong>Produzir relatórios de gestão</strong>: Balancetes e extratos financeiros exportáveis em segundos.</li>
+            <li><strong>Acesso 24 horas por dia</strong>: Disponibilidade total em desktop, tablets e smartphones.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 5: PROBLEMA A RESOLVER -->
+    <section id="tab-problema" class="dashboard-page">
+      <div class="card">
+        <div class="section-title-bar">
+          <h2>Problemas Típicos dos Condomínios e Empresas de Gestão</h2>
+          <span class="subtitle-badge">Pain Points</span>
+        </div>
+        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          Os condomínios residenciais e as respetivas administrações deparam-se com constrangimentos organizacionais, operacionais e comunicacionais severos no dia a dia.
+        </p>
+
+        <div class="grid-2x1" style="margin-bottom: 0;">
+          <div class="iberia-info-box">
+            <div class="info-item">
+              <div class="info-icon" style="color: var(--color-danger); border-color: rgba(255, 85, 85, 0.4); background: rgba(255, 85, 85, 0.1);">⚡</div>
+              <div class="info-text">
+                <h4>Comunicação Difícil e Lenta</h4>
+                <p>Dificuldade em contactar atempadamente todos os condóminos para avisos urgentes ou convocatórias, resultando em falta de comparência nas reuniões.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon" style="color: var(--color-danger); border-color: rgba(255, 85, 85, 0.4); background: rgba(255, 85, 85, 0.1);">💸</div>
+              <div class="info-text">
+                <h4>Falta de Controlo sobre as Quotas</h4>
+                <p>Atrasos nos pagamentos, falta de histórico unificado de liquidações e dificuldades na cobrança de quotas em atraso, gerando problemas de liquidez.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon" style="color: var(--color-danger); border-color: rgba(255, 85, 85, 0.4); background: rgba(255, 85, 85, 0.1);">📁</div>
+              <div class="info-text">
+                <h4>Perda e Desorganização Documental</h4>
+                <p>Contratos de prestadores de serviços, atas antigas, orçamentos e apólices espalhados em dossiers físicos de difícil consulta pública.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon" style="color: var(--color-danger); border-color: rgba(255, 85, 85, 0.4); background: rgba(255, 85, 85, 0.1);">🗳️</div>
+              <div class="info-text">
+                <h4>Decisões Bloqueadas e Falta de Quórum</h4>
+                <p>Dificuldade extrema em obter votações para obras urgentes devido ao absentismo nas assembleias de condomínio presenciais.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="highlight-box secondary-border" style="margin-top: 0; display: flex; flex-direction: column; justify-content: center;">
+            <h4 style="color: var(--color-secondary); margin-bottom: 0.5rem; font-size: 1.1rem;">A Centralização como Solução</h4>
+            <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6; margin-bottom: 1rem;">
+              O Sistema de Gestão de Condomínios (SGC) pretende centralizar estes processos operacionais numa única plataforma, eliminando a dependência de folhas de cálculo dispersas e arquivos físicos de difícil acesso.
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+              Ao unificar quotas, atas, notificações, ocorrências e orçamentos, o sistema otimiza o tempo administrativo do gestor em até 65%, ao mesmo tempo que oferece acesso transparente aos proprietários 24 horas por dia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 6: PÚBLICO-ALVO -->
+    <section id="tab-publico" class="dashboard-page">
+      <div class="card">
+        <div class="section-title-bar">
+          <h2>Público-alvo do Projeto</h2>
+          <span class="subtitle-badge">Atores do Sistema</span>
+        </div>
+        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          A plataforma SaaS foi desenhada para dar resposta a quatro grandes perfis de utilizadores, cada um com necessidades e workflows específicos:
+        </p>
+        
+        <div class="grid-3col" style="margin-bottom: 0;">
+          <div class="highlight-box primary-border" style="margin-top: 0;">
+            <h4 style="color: var(--color-primary); margin-bottom: 0.25rem;">Gestor da Empresa</h4>
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Utilizador Corporativo (SaaS)</span>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem;">
+              Gere toda a carteira de condomínios da empresa, visualiza relatórios consolidados de receitas/despesas, cria utilizadores e define as configurações gerais da plataforma.
+            </p>
+          </div>
+          <div class="highlight-box secondary-border" style="margin-top: 0;">
+            <h4 style="color: var(--color-secondary); margin-bottom: 0.25rem;">Admin Condomínio</h4>
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Administrador Local / Co-gestor</span>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem;">
+              Proprietário eleito para co-administrar um prédio específico. Acede a detalhes desse condomínio, aprova orçamentos locais, convoca reuniões e emite avisos particulares.
+            </p>
+          </div>
+          <div class="highlight-box" style="margin-top: 0; border-left: 4px solid var(--color-accent);">
+            <h4 style="color: var(--color-accent); margin-bottom: 0.25rem;">Condómino</h4>
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Utilizador Final (Proprietários/Inquilinos)</span>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem;">
+              Acede ao portal do condómino para consultar quotas pendentes, obter referências de pagamento, aceder a atas, registar ocorrências de avarias e votar digitalmente.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 7: PERFIS E ACESSOS -->
+    <section id="tab-perfis" class="dashboard-page">
+      <div class="grid-2x1">
+        <div class="card">
+          <div class="section-title-bar">
+            <h2>Arquitetura de Acessos e Segurança</h2>
+            <span class="subtitle-badge">Matriz de Permissões</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+            Matriz detalhada de perfis de utilizadores (Roles) e permissões de segurança implementada com Spring Security na camada de controlo.
+          </p>
+
+          <div class="table-responsive" style="margin-top: 0;">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>Funcionalidade / Módulo</th>
+                  <th>ADMIN_SISTEMA</th>
+                  <th>GESTOR</th>
+                  <th>FUNCIONARIO</th>
+                  <th>ADMIN_CONDOMINIO</th>
+                  <th>CONDOMINO</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Empresas de Gestão</strong></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td>Não</td>
+                  <td>Não</td>
+                  <td>Não</td>
+                  <td>Não</td>
+                </tr>
+                <tr class="primary-highlight-row">
+                  <td><strong>Condomínios</strong></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td>Não</td>
+                  <td>Não</td>
+                </tr>
+                <tr>
+                  <td><strong>Condóminos & Frações</strong></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td>Não</td>
+                </tr>
+                <tr class="primary-highlight-row">
+                  <td><strong>Atas de Condomínio</strong></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td>Consulta</td>
+                </tr>
+                <tr>
+                  <td><strong>Pagamentos & Quotas</strong></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td>Consulta</td>
+                  <td>Consulta</td>
+                  <td>Consulta</td>
+                </tr>
+                <tr class="primary-highlight-row">
+                  <td><strong>Votações Digitais</strong></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td>Participa</td>
+                </tr>
+                <tr>
+                  <td><strong>Documentos do Prédio</strong></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td><span class="feature-check">Sim</span></td>
+                  <td>Consulta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card cyan-glow">
+          <div class="section-title-bar cyan">
+            <h2>Esquema do Módulo de Acessos</h2>
+            <span class="subtitle-badge">Ficheiro Perfis_e_Acessos.jpg</span>
+          </div>
+          <div class="image-container">
+            <img src="assets/Perfis_e_Acessos.jpg" alt="Arquitetura de Acessos e Segurança do SGC">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 8: PERSONA -->
+    <section id="tab-persona" class="dashboard-page">
+      <div class="card">
+        <div class="section-title-bar">
+          <h2>Persona-alvo do Projeto</h2>
+          <span class="subtitle-badge">User Profile</span>
+        </div>
+        
+        <div class="persona-grid">
+          <div class="persona-image-wrapper">
+            <img src="assets/Persona.png" alt="André Silva - Gestor de Condomínios Moderno">
+          </div>
+
+          <div class="persona-details">
+            <div class="persona-tag-row">
+              <span class="persona-tag">42 Anos</span>
+              <span class="persona-tag">Lisboa</span>
+              <span class="persona-tag">Utiliza IA & Automação</span>
+              <span class="persona-tag">Foco em Inovação</span>
+            </div>
+
+            <h3 style="font-size: 1.8rem; color: var(--color-primary);">André Silva</h3>
+            <p style="font-size: 0.95rem; color: var(--text-main); font-weight: 500; font-style: italic;">
+              Gestor de Condomínios Moderno
+            </p>
+
+            <div class="highlight-box secondary-border" style="margin-top: 0.5rem; background: hsla(186, 100%, 46%, 0.03);">
+              <h4 style="color: var(--color-secondary); margin-bottom: 0.25rem;">Foco Principal</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">
+                Substituir folhas de cálculo e processos manuais por uma plataforma integrada (CRM + IA), permitindo automatizar tarefas repetitivas para dedicar mais tempo ao atendimento estratégico.
+              </p>
+            </div>
+
+            <div class="grid-1x1" style="margin-top: 0; margin-bottom: 0;">
+              <div>
+                <h4 style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.25rem;">Desafios Diários:</h4>
+                <ul class="bullet-list orange-check" style="margin-top: 0.25rem;">
+                  <li>Recuperação rápida de quotas em atraso.</li>
+                  <li>Controlo rígido de orçamentos e despesas comuns.</li>
+                  <li>Disponibilizar canais de comunicação 24/7 com inteligência artificial.</li>
+                </ul>
+              </div>
+              <div>
+                <h4 style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.25rem;">Influência Comercial:</h4>
+                <ul class="bullet-list" style="margin-top: 0.25rem;">
+                  <li>Decisor Principal (CEO / Diretor de Operações de empresas de condomínios).</li>
+                  <li>Procura ferramentas B2B SaaS eficientes.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 9: A NOSSA SOLUÇÃO -->
+    <section id="tab-solucao" class="dashboard-page">
+      <div class="grid-2x1">
+        <div class="card">
+          <div class="section-title-bar">
+            <h2>A nossa Solução: Centralização Integrada</h2>
+            <span class="subtitle-badge">Arquitetura Funcional</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+            O SGC foi projetado como uma suite unificada que junta a componente administrativa e financeira da empresa de condomínios às necessidades dos moradores finais.
+          </p>
+
+          <div class="iberia-info-box">
+            <div class="info-item">
+              <div class="info-icon">🏢</div>
+              <div class="info-text">
+                <h4>Gestão Unificada (Módulo Central)</h4>
+                <p>Criação e pesquisa de condomínios, edifícios, frações autónomas, utilizadores do sistema e parametrizações da empresa de gestão num único ecrã.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">📊</div>
+              <div class="info-text">
+                <h4>Controlo Operacional Inteligente</h4>
+                <p>Agendamento visual de assembleias, geração automática de atas online, painel de relatórios consolidados e controlo financeiro de quotas e despesas.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">💬</div>
+              <div class="info-text">
+                <h4>Comunicação Integrada</h4>
+                <p>Envio de mensagens diretas ou notificações em grupo segmentadas por condomínio, bloco ou frações em incumprimento financeiro.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card cyan-glow">
+          <div class="section-title-bar cyan">
+            <h2>Mockup Visual da Solução</h2>
+            <span class="subtitle-badge">Ficheiro A_solucao_sist_gest_cond.jpg</span>
+          </div>
+          <div class="image-container">
+            <img src="assets/A_solucao_sist_gest_cond.jpg" alt="A nossa Solução: Layout e Módulos do Sistema de Gestão de Condomínios">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 10: FUNCIONALIDADES PRINCIPAIS -->
+    <section id="tab-funcionalidades" class="dashboard-page">
+      <div class="grid-1x1">
+        <div class="card">
+          <div class="section-title-bar">
+            <h2>Funcionalidades Principais do Software</h2>
+            <span class="subtitle-badge">Módulos de Negócio</span>
+          </div>
+          <ol class="bullet-list orange-check" style="margin-left: 0.5rem;">
+            <li><strong>Gerir empresa de gestão de condomínios:</strong> Registo, edição e parametrizações básicas do tenant.</li>
+            <li><strong>Gerir Condomínio:</strong> Associação de moradas, dados do prédio e orçamentos gerais.</li>
+            <li><strong>Gerir utilizador:</strong> Controlo de logins, perfis de acesso e estados de atividade.</li>
+            <li><strong>Gerir ata de condomínio:</strong> Registo, upload do PDF assinado e disponibilização online.</li>
+            <li><strong>Gerir Condómino:</strong> Registo de proprietários/inquilinos associados a frações.</li>
+            <li><strong>Gerir mensagem a um / grupo de condóminos:</strong> Sistema interno de notificações e circulares.</li>
+            <li><strong>Consultar relatórios:</strong> Exportação de balancetes de contas correntes e balanços gerais.</li>
+            <li><strong>Votação digital:</strong> Criação de pontos de deliberação eletrónica com apuramento automático.</li>
+            <li><strong>Agendar reuniões de condomínio:</strong> Envio automático de convocatórias digitais.</li>
+            <li><strong>Pagamentos Integrados:</strong> Emissão automática de referências MBWay, transferências e Paypal.</li>
+          </ol>
+        </div>
+
+        <div class="card cyan-glow">
+          <div class="section-title-bar cyan">
+            <h2>10 Requisitos Funcionais Principais</h2>
+            <span class="subtitle-badge">Interações do Utilizador</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Ações explícitas que os utilizadores registados podem realizar no sistema de informação:
+          </p>
+          <ul class="bullet-list">
+            <li>O Administrador do Sistema pode gerir empresas clientes (CRUD).</li>
+            <li>O Gestor pode gerir utilizadores funcionários da empresa.</li>
+            <li>O Funcionário pode registar e gerir um novo condomínio (CRUD).</li>
+            <li>O Funcionário pode gerir condóminos e associá-los a frações.</li>
+            <li>O Gestor pode criar, editar e publicar atas de reuniões passadas.</li>
+            <li>O Gestor pode consultar relatórios consolidados de faturação e despesa do condomínio.</li>
+            <li>O Condómino pode consultar o histórico de pagamentos e quotas pendentes da sua fração.</li>
+            <li>O Gestor pode criar mensagens circulares e enviá-las a todos os proprietários de um prédio.</li>
+            <li>O Condómino pode submeter um voto (Sim, Não, Abstenção) em votações ativas.</li>
+            <li>O Funcionário pode agendar reuniões e enviar convocatórias automatizadas por email.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 11: REQUISITOS NÃO FUNCIONAIS -->
+    <section id="tab-requisitos-nf" class="dashboard-page">
+      <div class="card">
+        <div class="section-title-bar">
+          <h2>Requisitos Não Funcionais do Sistema</h2>
+          <span class="subtitle-badge">Requisitos de Código e Infraestrutura</span>
+        </div>
+        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          Especificações técnicas implícitas que devem ser garantidas pela arquitetura de código e base de dados para assegurar robustez, segurança e usabilidade:
+        </p>
+
+        <div class="grid-3col" style="margin-bottom: 0;">
+          <div class="highlight-box primary-border" style="margin-top: 0;">
+            <h4 style="color: var(--color-primary); margin-bottom: 0.25rem;">Autenticação Diferenciada & Segurança</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+              • Permissões baseadas em perfis via <strong>Spring Security</strong>.<br>
+              • Criptografia unidirecional de passwords com <strong>BCrypt</strong> na base de dados.<br>
+              • Autenticação stateless baseada em <strong>tokens JWT</strong> para rotas API seguras.
+            </p>
+          </div>
+          <div class="highlight-box secondary-border" style="margin-top: 0;">
+            <h4 style="color: var(--color-secondary); margin-bottom: 0.25rem;">Processamento Financeiro & Integrações</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+              • Agendamento automático (Spring <code>@Scheduled</code>) para emissão de quotas mensais na Base de Dados.<br>
+              • Integração com gateways de pagamento externos (MBWay, Transferência SEPA, PayPal).<br>
+              • Exportação de ficheiros PDF estruturados com <strong>JasperReports</strong>.
+            </p>
+          </div>
+          <div class="highlight-box" style="margin-top: 0; border-left: 4px solid var(--color-accent);">
+            <h4 style="color: var(--color-accent); margin-bottom: 0.25rem;">Interface & Modos Gráficos</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+              • Suporte integrado para alternância de temas <strong>Dark / Light Mode</strong>.<br>
+              • Suporte multi-idioma nativo (<strong>Português (PT)</strong> e <strong>Inglês (EN)</strong>).<br>
+              • Frontend adaptativo (responsivo) com suporte a Desktop, Tablets e Smartphones.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 12: PLANEAMENTO FUNCIONAL -->
+    <section id="tab-planeamento" class="dashboard-page">
+      <div class="card">
+        <div class="section-title-bar">
+          <h2>Planeamento Funcional: Estrutura em 18 Módulos</h2>
+          <span class="subtitle-badge">Arquitetura de Desenvolvimento</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          O desenvolvimento do SGC está segmentado em 18 módulos integrados. Clique em cada módulo para visualizar as suas funcionalidades centrais, tecnologia chave e estimativa de esforço.
+        </p>
+
+        <!-- Accordion dos 18 módulos -->
+        <div class="accordion-container">
+          
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 1</span>
+                <span>Autenticação e Segurança</span>
+              </div>
+              <span class="module-duration">Duração: 1 semana</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Controlo de acessos principal. Permite gerir o ciclo de login, logout, recuperação e alteração de credenciais.</p>
+              <ul class="module-feature-list">
+                <li>Tecnologias: Spring Security, BCrypt, JWT.</li>
+                <li>Funcionalidades: Login seguro, gestão de permissões RBAC.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 2</span>
+                <span>Gestão de Empresas</span>
+              </div>
+              <span class="module-duration">Duração: 3 dias</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Mapeamento das empresas de administração de condomínios registadas na base de dados.</p>
+              <ul class="module-feature-list">
+                <li>Entidade: EmpresaGestao</li>
+                <li>Funcionalidades: Registo da empresa, NIF, dados de faturação SaaS.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 3</span>
+                <span>Gestão de Condomínios</span>
+              </div>
+              <span class="module-duration">Duração: 4 dias</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Administração física e financeira de cada condomínio específico.</p>
+              <ul class="module-feature-list">
+                <li>Entidade: Condominio</li>
+                <li>Funcionalidades: Registo de moradas, área comum, orçamento anual aprovado.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 4</span>
+                <span>Gestão de Edifícios</span>
+              </div>
+              <span class="module-duration">Duração: 3 dias</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Módulo para mapear prédios físicos ou blocos que fazem parte de um mesmo condomínio.</p>
+              <ul class="module-feature-list">
+                <li>Entidade: Edificio</li>
+                <li>Funcionalidades: Gestão de blocos e quantidade de pisos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 5</span>
+                <span>Gestão de Frações</span>
+              </div>
+              <span class="module-duration">Duração: 4 dias</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Gestão dos apartamentos, lojas ou garagens individuais do condomínio.</p>
+              <ul class="module-feature-list">
+                <li>Entidade: Fracao</li>
+                <li>Dados: Número, piso, tipologia, área m2, permilagem para cálculo de quota.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 6</span>
+                <span>Gestão de Condóminos</span>
+              </div>
+              <span class="module-duration">Duração: 5 dias</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Registo e manutenção de contatos de moradores e proprietários.</p>
+              <ul class="module-feature-list">
+                <li>Entidades: Condomino</li>
+                <li>Dados: Proprietário, inquilino, contatos, dados de quota.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 7</span>
+                <span>Gestão de Utilizadores</span>
+              </div>
+              <span class="module-duration">Duração: 4 dias</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Controlo de utilizadores da empresa gestora (funcionários, gerentes) e atribuição de condomínios.</p>
+              <ul class="module-feature-list">
+                <li>Entidades: Utilizador, Perfil</li>
+                <li>Funcionalidades: Ativação, desativação, controlo de acessos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 8</span>
+                <span>Gestão de Pagamentos</span>
+              </div>
+              <span class="module-duration">Duração: 2 semanas</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Emissão de faturas de quotas, conciliação e registo de pagamentos dos condóminos.</p>
+              <ul class="module-feature-list">
+                <li>Entidades: Quota, Pagamento</li>
+                <li>Metodos: MBWay, Transferência Bancária, PayPal, Multibanco.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 9</span>
+                <span>Gestão de Despesas</span>
+              </div>
+              <span class="module-duration">Duração: 1 semana</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Registo e autorização de pagamentos comuns (eletricidade, água, manutenção de elevadores, limpeza).</p>
+              <ul class="module-feature-list">
+                <li>Entidade: Despesa</li>
+                <li>Categorias: Manutenção, Limpeza, Seguros, Utilidades.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 10</span>
+                <span>Gestão Documental</span>
+              </div>
+              <span class="module-duration">Duração: 1 semana</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Upload e armazenamento seguro de ficheiros importantes dos edifícios.</p>
+              <ul class="module-feature-list">
+                <li>Entidade: Documento</li>
+                <li>Ficheiros: Atas, contratos de manutenção, regulamentos de condomínio, apólices de seguro.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 11</span>
+                <span>Gestão de Atas</span>
+              </div>
+              <span class="module-duration">Duração: 4 dias</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Criação e aprovação de atas digitais pós-assembleia.</p>
+              <ul class="module-feature-list">
+                <li>Entidade: Ata</li>
+                <li>Funcionalidades: Redação digital de ata e vinculação à ata digitalizada.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 12</span>
+                <span>Gestão de Reuniões</span>
+              </div>
+              <span class="module-duration">Duração: 4 dias</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Convocação e planeamento de assembleias ordinárias ou extraordinárias.</p>
+              <ul class="module-feature-list">
+                <li>Entidade: Reuniao</li>
+                <li>Funcionalidades: Gestão de datas, envio de links Zoom/Teams, convocatória digital.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 13</span>
+                <span>Sistema de Votação Digital</span>
+              </div>
+              <span class="module-duration">Duração: 1 semana</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Votação digital remota ligada a temas específicos das assembleias.</p>
+              <ul class="module-feature-list">
+                <li>Entidades: Votacao, Voto</li>
+                <li>Opções: Sim, Não, Abstenção. Contagem automática.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 14</span>
+                <span>Comunicação</span>
+              </div>
+              <span class="module-duration">Duração: 1 semana</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Mensagens internas e circulares dirigidas aos moradores.</p>
+              <ul class="module-feature-list">
+                <li>Entidade: Mensagem</li>
+                <li>Tipos: Mensagens privadas, mensagens de grupo por prédio, notificações de quotas.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 15</span>
+                <span>Gestão de Ocorrências</span>
+              </div>
+              <span class="module-duration">Duração: 1 semana</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Abertura de pedidos de manutenção e incidências por condóminos.</p>
+              <ul class="module-feature-list">
+                <li>Entidade: Ocorrencia</li>
+                <li>Estados: Aberta, Em Análise, Em Execução, Concluída. Prioridade baixa a urgente.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 16</span>
+                <span>Dashboard</span>
+              </div>
+              <span class="module-duration">Duração: 1 semana</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Ecrã resumo consolidado de indicadores operacionais e financeiros.</p>
+              <ul class="module-feature-list">
+                <li>Indicadores: Condomínios ativos, condóminos ativos, receita mensal, dívidas pendentes.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 17</span>
+                <span>Relatórios</span>
+              </div>
+              <span class="module-duration">Duração: 1 semana</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Geração de balancetes e extratos em formatos portáveis.</p>
+              <ul class="module-feature-list">
+                <li>Ferramentas: JasperReports, Java Backend export.</li>
+                <li>Relatórios: Quotas em atraso, faturação consolidada, despesas por categoria.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <div class="accordion-title-left">
+                <span class="module-badge">Módulo 18</span>
+                <span>Auditoria</span>
+              </div>
+              <span class="module-duration">Duração: 4 dias</span>
+              <span class="accordion-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+              <p>Logs imutáveis de atividade para segurança e auditoria das ações críticas.</p>
+              <ul class="module-feature-list">
+                <li>Entidade: Historico</li>
+                <li>Logs: Login/logout, inserções CRUD de quotas, despesas e faturas.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 13: ARQUITETURA TECNOLÓGICA -->
+    <section id="tab-arquitetura" class="dashboard-page">
+      <div class="grid-2x1">
+        <div class="card">
+          <div class="section-title-bar">
+            <h2>Arquitetura Tecnológica do SGC</h2>
+            <span class="subtitle-badge">Tecnologias de Nível Empresarial</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+            A arquitetura de software é dividida em camadas lógicas limpas para garantir escalabilidade corporativa e facilidade de manutenção.
+          </p>
+
+          <div class="highlight-box secondary-border" style="margin-top: 0;">
+            <h4 style="color: var(--color-secondary); margin-bottom: 0.25rem;">Fluxo de Camadas Lógicas</h4>
+            <div style="font-family: monospace; font-size: 0.85rem; color: var(--text-main); text-align: center; background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: var(--border-radius-sm); margin: 0.75rem 0;">
+              Controller Layer (API REST / Thymeleaf)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+              Service Layer (Regras de Negócio)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+              Repository Layer (Spring Data JPA)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+              JPA / Hibernate (ORM)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+              MySQL 8 Database
+            </div>
+          </div>
+
+          <div class="bullet-list" style="margin-top: 1rem;">
+            <li><strong>Java 21 & Spring Boot 3</strong>: Utilização das versões mais modernas com melhorias em Virtual Threads para alto desempenho.</li>
+            <li><strong>Isolamento Multi-Tenant</strong>: Estratégia de <strong>Base de Dados Única com Esquema Único</strong> (Shared Database, Shared Schema) com filtragem pelo campo <code>id_empresa</code> em todas as tabelas.</li>
+            <li><strong>Segurança JWT & BCrypt</strong>: Proteção na autenticação REST stateless, encriptando senhas na BD e protegendo endpoints com Spring Security.</li>
+          </div>
+        </div>
+
+        <div class="card cyan-glow">
+          <div class="section-title-bar cyan">
+            <h2>ORM - Object Relational Mapping</h2>
+            <span class="subtitle-badge">JPA & Hibernate</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+            O ORM liga objetos Java às tabelas MySQL sem necessidade de escrever comandos SQL para as operações comuns CRUD.
+          </p>
+          <div class="highlight-box" style="margin-top: 0.5rem; background: rgba(255, 255, 255, 0.01);">
+            <strong style="color: var(--color-primary);">Relação das Tecnologias:</strong>
+            <p style="font-size: 0.8rem; font-family: monospace; margin-top: 0.25rem;">
+              JPA (Especificação) → Hibernate (Implementação ORM) → MySQL (Base de Dados)
+            </p>
+          </div>
+          <h4 style="font-size: 0.9rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">Vantagens da utilização de ORM:</h4>
+          <ul class="bullet-list" style="margin-top: 0;">
+            <li>Desenvolvimento acelerado sem query boilerplates.</li>
+            <li>Manutenção simplificada do modelo relacional.</li>
+            <li>Integração robusta e nativa com Spring Data JPA.</li>
+            <li>Transações geridas automaticamente por anotações (<code>@Transactional</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 14: ESTRUTURA DA BASE DE DADOS -->
+    <section id="tab-schema" class="dashboard-page">
+      <div class="card">
+        <div class="section-title-bar">
+          <h2>Inspetor Interativo do Esquema de Base de Dados (MySQL 8)</h2>
+          <span class="subtitle-badge">DATABASE_SCHEMA.md</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          O SGC SaaS Multi-Tenant conta com uma base de dados relacional otimizada com 19 tabelas principais. Selecione uma tabela da lista lateral para inspecionar os seus campos, chaves e relacionamentos físicos.
+        </p>
+
+        <!-- Database Schema Inspector Layout -->
+        <div class="schema-inspector">
+          
+          <div class="tables-list-card card" style="padding: 1rem;">
+            <div class="schema-search-bar">
+              <input type="text" id="db-schema-search" class="schema-search-input" placeholder="Filtrar tabela...">
+            </div>
+            <div id="db-tables-list" class="tables-list">
+              <!-- Preenchido via app.js -->
+            </div>
+          </div>
+
+          <div class="table-detail-card card" style="padding: 1.25rem;">
+            <div class="table-detail-header">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 id="db-table-name" style="color: var(--color-primary); font-size: 1.4rem;">tabela_nome</h3>
+                <span id="db-table-type" class="subtitle-badge">Tipo</span>
+              </div>
+              <p id="db-table-desc" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"></p>
+            </div>
+            
+            <div class="table-detail-fields">
+              <table class="matrix-table">
+                <thead>
+                  <tr>
+                    <th style="width: 25%;">Campo</th>
+                    <th style="width: 25%;">Tipo</th>
+                    <th style="width: 10%;">Chave</th>
+                    <th style="width: 40%;">Descrição</th>
+                  </tr>
+                </thead>
+                <tbody id="db-table-fields-tbody">
+                  <!-- Preenchido via app.js -->
+                </tbody>
+              </table>
+
+              <div style="margin-top: 1.25rem; border-top: 1px solid var(--border-light); padding-top: 0.75rem;">
+                <h4 style="font-size: 0.85rem; color: var(--text-main); margin-bottom: 0.25rem;">Relacionamentos Lógicos:</h4>
+                <ul id="db-table-relations" class="bullet-list orange-check" style="margin: 0; padding-left: 0.5rem;">
+                  <!-- Preenchido via app.js -->
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 15: FASES DE DESENVOLVIMENTO -->
+    <section id="tab-fases" class="dashboard-page">
+      <div class="grid-2x1">
+        <div class="card">
+          <div class="section-title-bar">
+            <h2>Plano Cronológico de Desenvolvimento</h2>
+            <span class="subtitle-badge">Roadmap de Engenharia</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+            O desenvolvimento do SGC está calendarizado para uma duração estimada de <strong>16 semanas (4 meses)</strong>, abrangendo desde o planeamento estrutural até ao deploy em produção.
+          </p>
+
+          <div class="timeline-track">
+            <div class="timeline-node">
+              <span class="timeline-year">Fase 1 (1 Semana)</span>
+              <h3 class="timeline-title">Análise e Desenho Funcional</h3>
+              <p class="timeline-desc">Definição detalhada de requisitos, mockups de interface (UI/UX) e diagramas de caso de uso (UC).</p>
+            </div>
+            <div class="timeline-node">
+              <span class="timeline-year">Fase 2 (1 Semana)</span>
+              <h3 class="timeline-title">Modelação da Base de Dados e Segurança</h3>
+              <p class="timeline-desc">Criação do esquema MySQL físico, script DDL, configuração do Spring Security e autenticação JWT básica.</p>
+            </div>
+            <div class="timeline-node active">
+              <span class="timeline-year cyan">Fase 3 (5 Semanas)</span>
+              <h3 class="timeline-title">Lógica de Negócio Central (Backend API)</h3>
+              <p class="timeline-desc">Criação das entidades JPA, repositories, services CRUD (Condomínios, Frações, Condóminos) e rotinas automáticas com <code>@Scheduled</code>.</p>
+            </div>
+            <div class="timeline-node">
+              <span class="timeline-year cyan">Fase 4 (4 Semanas)</span>
+              <h3 class="timeline-title">Desenvolvimento da Interface (Frontend)</h3>
+              <p class="timeline-desc">Desenvolvimento do frontend responsivo baseado em HTML5, CSS3, JavaScript e Bootstrap 5 para integração com a API REST.</p>
+            </div>
+            <div class="timeline-node">
+              <span class="timeline-year">Fase 5 (1 Semana)</span>
+              <h3 class="timeline-title">Sistema de Relatórios e Alertas</h3>
+              <p class="timeline-desc">Desenvolvimento de templates de relatórios JasperReports e integração do SMTP para disparo de notificações.</p>
+            </div>
+            <div class="timeline-node">
+              <span class="timeline-year">Fase 6-8 (5 Semanas)</span>
+              <h3 class="timeline-title">Integração, Testes e Deploy final</h3>
+              <p class="timeline-desc">Integração dos módulos (2 semanas), testes unitários/integração (2 semanas) e deploy na infraestrutura cloud (1 semana).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card cyan-glow" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="section-title-bar cyan">
+              <h2>Estimativa Global de Esforço</h2>
+              <span class="subtitle-badge">Cronograma Detalhado</span>
+            </div>
+            <div class="table-responsive" style="margin-top: 0;">
+              <table class="matrix-table">
+                <thead>
+                  <tr>
+                    <th>Fase de Projeto</th>
+                    <th style="text-align: right;">Esforço</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Análise Funcional</td>
+                    <td style="text-align: right; color: var(--color-secondary);">1 Semana</td>
+                  </tr>
+                  <tr>
+                    <td>Base de Dados & Segurança</td>
+                    <td style="text-align: right; color: var(--color-secondary);">1 Semana</td>
+                  </tr>
+                  <tr class="primary-highlight-row">
+                    <td>Lógica Backend (Core SGC)</td>
+                    <td style="text-align: right; color: var(--color-primary); font-weight: bold;">5 Semanas</td>
+                  </tr>
+                  <tr class="primary-highlight-row">
+                    <td>Frontend Responsivo (Web)</td>
+                    <td style="text-align: right; color: var(--color-primary); font-weight: bold;">4 Semanas</td>
+                  </tr>
+                  <tr>
+                    <td>Relatórios (JasperReports)</td>
+                    <td style="text-align: right; color: var(--color-secondary);">1 Semana</td>
+                  </tr>
+                  <tr>
+                    <td>Integrações Financeiras</td>
+                    <td style="text-align: right; color: var(--color-secondary);">2 Semanas</td>
+                  </tr>
+                  <tr>
+                    <td>Fase de Testes (QA)</td>
+                    <td style="text-align: right; color: var(--color-secondary);">2 Semanas</td>
+                  </tr>
+                  <tr>
+                    <td>Deploy (SaaS Cloud)</td>
+                    <td style="text-align: right; color: var(--color-secondary);">1 Semana</td>
+                  </tr>
+                  <tr style="border-top: 2px solid var(--color-primary);">
+                    <td><strong>Tempo Total Estimado</strong></td>
+                    <td style="text-align: right; color: var(--color-primary); font-weight: bold; font-size: 1rem;">16 Semanas</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="highlight-box primary-border" style="margin-top: 1rem; margin-bottom: 0;">
+            <h4 style="color: var(--color-primary); font-size: 0.9rem; margin-bottom: 0.25rem;">Desafio Multi-Tenant SaaS</h4>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">
+              A segregação lógica de dados é o ponto crítico do projeto. A camada JPA Service utilizará interceptores para filtrar todas as consultas com o identificador de empresa ativo, prevenindo acessos indesejados.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 16: ROADMAP COMERCIAL -->
+    <section id="tab-roadmap" class="dashboard-page">
+      <div class="card">
+        <div class="section-title-bar">
+          <h2>Roadmap Comercial do Produto</h2>
+          <span class="subtitle-badge">Evolução comercial (SGC SaaS)</span>
+        </div>
+        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          O lançamento comercial da plataforma SaaS está programado em três etapas incrementais de mercado:
+        </p>
+
+        <div class="grid-3col" style="margin-bottom: 0;">
+          <div class="highlight-box primary-border" style="margin-top: 0;">
+            <h4 style="color: var(--color-primary); margin-bottom: 0.25rem;">Versão 1.0 - Core Launch</h4>
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Módulos Fundacionais</span>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem;">
+              • Gestão básica de Condomínios e Edifícios.<br>
+              • Faturação automática e cobrança de quotas por e-mail.<br>
+              • Arquivo de atas digitais.<br>
+              • Perfis diferenciados de acesso (RBAC).
+            </p>
+          </div>
+          <div class="highlight-box secondary-border" style="margin-top: 0;">
+            <h4 style="color: var(--color-secondary); margin-bottom: 0.25rem;">Versão 2.0 - Interactive Portal</h4>
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Módulos Colaborativos</span>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem;">
+              • Votações digitais para deliberação.<br>
+              • Reuniões virtuais integradas.<br>
+              • Dashboard financeiro avançado.<br>
+              • Conciliação de pagamentos automáticos.
+            </p>
+          </div>
+          <div class="highlight-box" style="margin-top: 0; border-left: 4px solid var(--color-accent);">
+            <h4 style="color: var(--color-accent); margin-bottom: 0.25rem;">Versão 3.0 - Mobile & AI</h4>
+            <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Expansão Tecnológica</span>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem;">
+              • Aplicação móvel nativa (iOS/Android) para condóminos.<br>
+              • Notificações Push móveis.<br>
+              • Assistente de Inteligência Artificial para resposta automática a dúvidas comuns e avarias 24/7.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé do Dashboard -->
+  <footer style="margin-top: 3rem; padding: 2rem; border-top: 1px solid var(--border-light); text-align: center; font-size: 0.8rem; color: var(--text-dim);">
+    <p>Painel de Monitorização e Planeamento de Requisitos SGC &copy; 2026. Projeto Técnico - UC00605.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
